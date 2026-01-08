@@ -1,5 +1,6 @@
 import { GardenScene } from './GardenScene.js';
 import { PoetAI } from './PoetAI.js';
+import { MemoryBook } from './MemoryBook.js';
 
 // Soft, I must consider how to start,
 // This application's beating heart.
@@ -13,6 +14,7 @@ const loadingOverlay = document.getElementById('loading-overlay');
 
 let garden;
 let poet;
+let memoryBook;
 let audioContext;
 let windBuffer;
 let chimeBuffer;
@@ -21,6 +23,7 @@ async function init() {
     // Initialize the scene
     garden = new GardenScene(gardenCanvas);
     poet = new PoetAI();
+    memoryBook = new MemoryBook();
 
     // Load Sounds
     await loadSounds();
@@ -98,6 +101,8 @@ async function onPlantSeed() {
     const poemData = await poet.generatePoem();
     await garden.growFlower(poemData);
     
+    memoryBook.addEntry('PLANT', { title: poemData.title || "Untitled Verse" });
+    
     plantBtn.disabled = false;
     plantBtn.textContent = "Plant a Verse";
 }
@@ -106,6 +111,8 @@ function showPoem(poemData) {
     poemText.textContent = poemData.text;
     poemDisplay.classList.remove('hidden');
     poet.speakPoem(poemData.text);
+    
+    memoryBook.addEntry('READ', { title: poemData.title || "Untitled Verse" });
 }
 
 function closePoem() {

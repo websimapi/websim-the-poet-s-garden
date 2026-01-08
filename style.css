@@ -139,6 +139,114 @@ body, html {
     pointer-events: none;
 }
 
+/* Memory Book Styles */
+#memory-book-container {
+    position: absolute;
+    top: 20%;
+    right: 0;
+    width: 320px;
+    height: 60%;
+    z-index: 50;
+    transform: translateX(100%); /* Hidden by default */
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    display: flex;
+    align-items: flex-start;
+    pointer-events: none; /* Let clicks pass through container area */
+}
+
+#memory-book-container.open {
+    transform: translateX(0);
+}
+
+#memory-tab {
+    position: absolute;
+    left: -40px; /* Width of tab approx */
+    top: 20px;
+    width: 140px;
+    height: 40px;
+    background: #fdf6e3;
+    border: 2px solid #b58900;
+    border-right: none;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #586e75;
+    cursor: pointer;
+    box-shadow: -2px 2px 5px rgba(0,0,0,0.1);
+    
+    /* Rotate to look like a side tab */
+    transform-origin: bottom left;
+    transform: rotate(-90deg) translateY(100%);
+    
+    pointer-events: auto;
+    white-space: nowrap;
+}
+
+#memory-book {
+    background: #fdf6e3;
+    width: 100%;
+    height: 100%;
+    border-left: 4px solid #b58900;
+    box-shadow: -5px 5px 15px rgba(0,0,0,0.2);
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    pointer-events: auto;
+    font-family: 'Georgia', serif;
+}
+
+#memory-book h2 {
+    text-align: center;
+    color: #b58900;
+    font-size: 1.4rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #d33682;
+    padding-bottom: 10px;
+}
+
+#memory-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Scrollbar styling for webkit */
+#memory-content::-webkit-scrollbar {
+    width: 6px;
+}
+#memory-content::-webkit-scrollbar-thumb {
+    background: #d33682;
+    border-radius: 3px;
+}
+
+.stanza {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: justify;
+    margin-bottom: 1.5rem;
+    color: #333;
+    position: relative;
+    padding-left: 10px;
+    border-left: 2px solid rgba(211, 54, 130, 0.2);
+}
+
+/* Illuminated Capital */
+.stanza::first-letter {
+    float: left;
+    font-size: 2.8rem;
+    line-height: 0.8;
+    padding-right: 8px;
+    padding-top: 4px;
+    color: #d33682;
+    font-family: 'Times New Roman', serif;
+    font-weight: bold;
+}
+
 .spinner {
     width: 40px;
     height: 40px;
